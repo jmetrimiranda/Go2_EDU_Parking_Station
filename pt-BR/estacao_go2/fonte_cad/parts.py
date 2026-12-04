@@ -25,6 +25,10 @@ PITCH_X = TIP_X - MOD
 PIN_X = PITCH_X + RP          # pinion axis x (tower local)
 PIN_Y = 45.0                  # pinion axis y (tower local, from inner face)
 PIN_Z0, PIN_Z1 = RZ - 6, RZ + 2   # pinion 8 mm thick
+HORN_R_MIN, HORN_R_MAX = 6.4, 7.0  # horn bolt circle 13.41 mm measured on the user's STS3215 (2026-12-01)
+HORN_HOLE_R = 1.65                 # M3 clearance (the horn's outer holes are M3 threads; servo ships 4 x M3x6)
+HORN_FLANGE = 3.0                  # pinion thickness left under the screw heads, so M3x6 reach 3 mm into the horn
+HORN_RECESS_R = 9.8                # central recess from the side away from the horn (screw heads + centre screw)
 HORN_Z1 = RZ + 6
 PLATE_Z0, PLATE_Z1 = RZ + 7, RZ + 11
 SERVO_L, SERVO_W, SERVO_H = 45.2, 24.7, 35.0
@@ -96,9 +100,15 @@ def pinion() -> M:
     g = M.extrude(CS([gear_polygon(MOD, NZ, PA)]), PIN_Z1 - PIN_Z0)
     hub = cyl_z(0, 0, 0, PIN_Z1 - PIN_Z0, 9)
     g = g - cyl_z(0, 0, -1, 20, 3.2)                      # spline screw clearance
-    for k in range(4):                                     # horn bolt circle (verify on your horn)
+    # horn bolts (2026-12-01, measured on the user's STS3215: holes on a 13.41 mm circle, ~2.4 mm = M3 thread):
+    # 4 short radial slots for M3 (circle 12.8-14.0 mm) + a central recess from the side AWAY from the horn,
+    # leaving a 3 mm flange so the M3x6 screws that ship with the servo reach 3 mm into the horn.
+    for k in range(4):
         a = math.pi / 4 + k * math.pi / 2
-        g = g - cyl_z(8 * math.cos(a), 8 * math.sin(a), -1, 20, 1.2)
+        for r in (HORN_R_MIN, HORN_R_MAX):
+            g = g - cyl_z(r * math.cos(a), r * math.sin(a), -1, 20, HORN_HOLE_R)
+        g = g - box(HORN_R_MIN, HORN_R_MAX, -HORN_HOLE_R, HORN_HOLE_R, -1, 20).rotate((0, 0, math.degrees(a)))
+    g = g - cyl_z(0, 0, -1, (PIN_Z1 - PIN_Z0) - HORN_FLANGE, HORN_RECESS_R)   # horn sits on the top face (z = 8)
     for k in range(6):                                     # lightening holes
         a = k * math.pi / 3
         g = g - cyl_z(15.5 * math.cos(a), 15.5 * math.sin(a), -1, 20, 3.0)

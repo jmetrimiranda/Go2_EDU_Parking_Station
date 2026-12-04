@@ -65,7 +65,7 @@ Antes de comprar o ESP32, pergunte ao vendedor se a placa vem **com os pinos já
 |---|---|---|
 | PETG 1,75 mm | ~1,1 kg sem os trilhos impressos, ~1,8 kg com eles (2 rolos) | Partes 1 e 3 |
 | TPU (opcional) | Poucos gramas | Ponta do dedo (ou use um pezinho de borracha) |
-| MDF 15–18 mm, 1600 × 840 mm | 1 chapa | Base de tudo |
+| MDF 15–18 mm, 1860 × 840 mm | 1 chapa | Base de tudo |
 | Sarrafo 2 × 2 cm × 42 cm, ou perfil de alumínio 20 × 20 | 1 | Poste da tag |
 | Placa lisa de 200 × 200 mm (MDF 6 mm ou a peça 08 impressa) | 1 | Fundo da tag |
 | Parafusos para madeira 4 × 20 mm (cabeça chata) | ~40 | Fixar as peças no MDF |
@@ -81,7 +81,7 @@ Antes de comprar o ESP32, pergunte ao vendedor se a placa vem **com os pinos já
 
 1. **Posição do botão da bateria.** O projeto supõe o botão do **lado esquerdo** do robô, a **125 mm** de altura do chão com o robô deitado e **70 mm atrás do centro** do robô. Isso foi medido no modelo 3D oficial da Unitree. Confirme no seu Go2 antes de imprimir a torre (veja a Parte 3, seção 2).
 2. **Medidas das placas.** A caixa foi desenhada com folga para um ESP32 DevKit de 50–56 mm de comprimento e para a placa da Waveshare de 42 × 33 mm (dado do fabricante). Confira com uma régua quando as placas chegarem.
-3. **Furos do horn do servo.** O pinhão tem 4 furos num círculo de 16 mm, mais o furo central. Confira no horn metálico do seu STS3215.
+3. **Furos do horn do servo.** O pinhão tem 4 furos M3 (rasgos curtos) num círculo de 12,8 a 14,0 mm, mais o furo central. No STS3215 medido: furos M3 num círculo de 13,4 mm, presos com os 4 parafusos M3 × 6 que vêm com o servo.
 
 ## Riscos conhecidos
 

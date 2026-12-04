@@ -1,0 +1,6 @@
+# PlatformIO num contêiner (nada é instalado no sistema do PC). Usado por ./pio.sh
+FROM python:3.11-slim
+RUN pip install --no-cache-dir "platformio==6.1.16" && apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates build-essential && rm -rf /var/lib/apt/lists/*
+ENV PLATFORMIO_CORE_DIR=/pio
+WORKDIR /proj

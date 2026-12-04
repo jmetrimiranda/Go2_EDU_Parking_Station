@@ -50,7 +50,8 @@ MIR_Y = np.diag([1, -1, 1.0])
 # ------------------------------------------------------------- build static parts
 static = []   # (name, trimesh, colour key)
 
-plate = trimesh.creation.box(extents=(1.60, 0.84, PT)); plate.apply_translation((0, 0, PT / 2))
+# MDF board 1.86 x 0.84 m: rear (ramp) edge at x = -0.80, front edge at x = +1.06 (post 120 mm from it)
+plate = trimesh.creation.box(extents=(1.86, 0.84, PT)); plate.apply_translation((0.13, 0, PT / 2))
 static.append(("base_mdf", plate, "mdf"))
 ramp = trimesh.Trimesh(vertices=[[-0.80, -0.42, 0], [-0.80, 0.42, 0], [-0.80, -0.42, PT], [-0.80, 0.42, PT], [-0.86, -0.42, 0], [-0.86, 0.42, 0]],
                        faces=[[0, 1, 3], [0, 3, 2], [4, 2, 3], [4, 3, 5], [4, 0, 2], [5, 3, 1], [4, 5, 1], [4, 1, 0]])
@@ -74,12 +75,12 @@ static.append(("servo_sts3215", place(T(P.servo_dummy()), p=(X_B, Y_T, PT)), "se
 static.append(("horn", place(T(P.horn_dummy()), p=(X_B, Y_T, PT)), "alu"))
 
 # AprilTag post
-foot = T(P.post_foot()); static.append(("post_foot", place(foot, p=(0.68, 0, PT)), "print"))
-prof = trimesh.creation.box(extents=(0.020, 0.020, 0.420)); prof.apply_translation((0.68, 0, PT + 0.003 + 0.21))
+foot = T(P.post_foot()); static.append(("post_foot", place(foot, p=(0.94, 0, PT)), "print"))
+prof = trimesh.creation.box(extents=(0.020, 0.020, 0.420)); prof.apply_translation((0.94, 0, PT + 0.003 + 0.21))
 static.append(("profile_20x20", prof, "alu"))
 R_TAG = np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1.0]])   # local X->-y? (cols: X->(0,-1,0), Y->(1,0,0), Z->z)
 R_TAG = np.column_stack([(0, -1, 0), (1, 0, 0), (0, 0, 1)]).astype(float)
-TAG_X0, TAG_Z = 0.68 - 0.019, PT + 0.300
+TAG_X0, TAG_Z = 0.94 - 0.019, PT + 0.300   # post centre x = 0.94 m; tag face 19 mm in front of it
 static.append(("tag_plate", place(T(P.tag_plate()), R_TAG, (TAG_X0, 0, TAG_Z)), "white"))
 
 # electronics: box rotated 180 deg -> P4 notch faces away from the robot, servo notch faces the rails/tower,
@@ -412,6 +413,7 @@ LB = {
     "rail": ((-0.62, -0.27, PT + 0.03), "Funnel-shaped guide rails", None),
     "rail_l": ((-0.62, 0.27, PT + 0.03), "Funnel-shaped guide rails", None),
     "box": ((0.090, 0.248, PT + 0.046), "Box: ESP32 + Waveshare board", None),
+    "box_r": ((0.090, 0.248, PT + 0.046), "Box: ESP32 + Waveshare board", "R"),
     "ups": ((0.33, 0.339, PT + 0.031), "Qualitronix 12 V mini UPS", None),
     "conv": ((0.194, 0.242, PT + 0.018), "12 V → 5 V USB-C converter", None),
     "conex": ((0.245, 0.2925, PT + 0.015), "Y cable + P4 female w/ screw terminal", None),
@@ -420,7 +422,7 @@ LB = {
     "cap": (W(86.0, 21.0, 15.0), "2200 µF capacitor on DC+/DC− terminal", None),
     "usbp": (W(-6.0, P.ESP_YC, P.LEDGE_Z + 3.2), "Converter USB-C plug", None),
     "p4p": ((jack_w[0], jack_w[1] + 0.008, jack_w[2]), "P4 plug (12 V) into the board", None),
-    "mdf": ((-0.40, 0.33, PT), "MDF base (1.60 x 0.84 m)", None),
+    "mdf": ((-0.40, 0.33, PT), "MDF base (1.86 x 0.84 m)", None),
     "tag_r": ((TAG_X0 - 0.002, -0.06, TAG_Z + 0.03), "AprilTag 36h11: the robot aligns to it", "R"),
     "target": ((X_B, Y_FACE + 0.001, Z_AX), "Battery button (target)", None),
     "pinion": ((X_B + P.PIN_X / 1000 + 0.024, Y_T + P.PIN_Y / 1000, PT + 0.123), "Pinion m1.5 z32 (window)", None),
@@ -429,7 +431,7 @@ LB = {
 renders = []
 renders.append(render("01_overview", "lying", TIP_RET,
                       {"lookat": (0.0, 0.0, 0.12), "dist": 2.3, "az": -38, "el": -27},
-                      [LB["tag"], LB["servo"], LB["tower"], LB["rail_l"], LB["box"], LB["conv"], LB["ups"], LB["mdf"]],
+                      [LB["tag_r"], LB["servo"], LB["tower"], LB["rail_l"], LB["box"], LB["conv"], LB["ups"], LB["mdf"]],
                       "Go2 power on/off station — concept v0.2"))
 renders.append(render("02_mechanism_pressing", "lying", TIP_EXT,
                       {"lookat": (X_B + 0.01, 0.17, Z_AX), "dist": 0.62, "az": 205, "el": -22},
@@ -440,15 +442,15 @@ renders.append(render("03_mechanism_retracted", "lying", TIP_RET,
                       [LB["target"], LB["servo"]],
                       "Plunger retracted inside the tower"))
 renders.append(render("04_robot_standing_released", "standing", TIP_RET,
-                      {"lookat": (0.05, 0.02, 0.20), "dist": 2.1, "az": -32, "el": -17},
+                      {"lookat": (0.15, 0.02, 0.20), "dist": 2.25, "az": -32, "el": -17},
                       [LB["tag"], LB["servo"], LB["rail_l"]],
                       "After power-on: the Go2 stands up and leaves without touching anything"))
 renders.append(render("05_top_view", "lying", TIP_EXT,
-                      {"lookat": (0.0, 0.0, 0.0), "dist": 2.55, "az": 90.0, "el": -89.9},
-                      [LB["rail"], LB["cradle"], LB["plunger"], LB["box"], LB["tag_back"]],
+                      {"lookat": (0.10, 0.0, 0.0), "dist": 2.95, "az": 90.0, "el": -89.9},
+                      [LB["rail"], LB["cradle"], LB["plunger"], LB["box_r"], LB["tag_back"]],
                       "Top view"))
 renders.append(render("06_station_without_robot", None, TIP_EXT,
-                      {"lookat": (-0.02, 0.0, 0.10), "dist": 1.75, "az": -40, "el": -30},
+                      {"lookat": (0.06, 0.0, 0.10), "dist": 1.9, "az": -40, "el": -30},
                       [LB["tag_r"], LB["cradle"], LB["plunger"], LB["servo"], LB["box"], LB["ups"], LB["rail_l"]],
                       "Station only (no robot)"))
 renders.append(render("07_electronics_open", None, TIP_RET,

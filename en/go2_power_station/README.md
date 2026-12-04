@@ -65,7 +65,7 @@ Before buying the ESP32, ask the seller whether the board comes **with the pin h
 |---|---|---|
 | PETG 1.75 mm | ~1.1 kg without the printed rails, ~1.8 kg with them (2 spools) | Parts 1 and 3 |
 | TPU (optional) | A few grams | Plunger tip (or use a small rubber foot) |
-| MDF 15–18 mm, 1600 × 840 mm | 1 sheet | Base for everything |
+| MDF 15–18 mm, 1860 × 840 mm | 1 sheet | Base for everything |
 | 2 × 2 cm × 42 cm batten, or 20 × 20 aluminum profile | 1 | Tag post |
 | Flat 200 × 200 mm plate (6 mm MDF or printed part 08) | 1 | Tag backing |
 | Wood screws 4 × 20 mm (flat head) | ~40 | Fixing the parts to the MDF |
@@ -81,7 +81,7 @@ Before buying the ESP32, ask the seller whether the board comes **with the pin h
 
 1. **Battery button position.** The design assumes the button is on the robot's **left side**, **125 mm** above the floor with the robot lying down and **70 mm behind the robot's center**. This was measured on Unitree's official 3D model. Confirm it on your Go2 before printing the tower (see Part 3, section 2).
 2. **Board dimensions.** The box was designed with clearance for an ESP32 DevKit 50–56 mm long and for the 42 × 33 mm Waveshare board (manufacturer's data). Check with a ruler when the boards arrive.
-3. **Servo horn holes.** The pinion has 4 holes on a 16 mm circle, plus the center hole. Check against the metal horn of your STS3215.
+3. **Servo horn holes.** The pinion has 4 M3 holes (short slots) on a 12.8 to 14.0 mm circle, plus the center hole. Measured STS3215: M3 holes on a 13.4 mm circle, fastened with the 4 M3 × 6 screws that ship with the servo.
 
 ## Known risks
 

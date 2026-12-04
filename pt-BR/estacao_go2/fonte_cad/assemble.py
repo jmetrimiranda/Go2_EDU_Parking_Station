@@ -3,7 +3,7 @@ Assemble the Go2 power-button dock concept: builds GLBs for the web viewer and r
 usage: MUJOCO_GL=egl python3 -I assemble.py <outdir> <go2_deitado.ply> <go2_em_pe.ply> <tag36h11_png>
 """
 import sys, os, json, math
-sys.path.insert(0, "/home/claude/work")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # find parts.py even with python3 -I
 import numpy as np, trimesh, mujoco
 from PIL import Image, ImageDraw, ImageFont
 import parts as P
@@ -50,7 +50,8 @@ MIR_Y = np.diag([1, -1, 1.0])
 # ------------------------------------------------------------- build static parts
 static = []   # (name, trimesh, colour key)
 
-plate = trimesh.creation.box(extents=(1.60, 0.84, PT)); plate.apply_translation((0, 0, PT / 2))
+# MDF board 1.86 x 0.84 m: rear (ramp) edge at x = -0.80, front edge at x = +1.06 (post 120 mm from it)
+plate = trimesh.creation.box(extents=(1.86, 0.84, PT)); plate.apply_translation((0.13, 0, PT / 2))
 static.append(("base_mdf", plate, "mdf"))
 ramp = trimesh.Trimesh(vertices=[[-0.80, -0.42, 0], [-0.80, 0.42, 0], [-0.80, -0.42, PT], [-0.80, 0.42, PT], [-0.86, -0.42, 0], [-0.86, 0.42, 0]],
                        faces=[[0, 1, 3], [0, 3, 2], [4, 2, 3], [4, 3, 5], [4, 0, 2], [5, 3, 1], [4, 5, 1], [4, 1, 0]])
@@ -74,12 +75,12 @@ static.append(("servo_sts3215", place(T(P.servo_dummy()), p=(X_B, Y_T, PT)), "se
 static.append(("horn", place(T(P.horn_dummy()), p=(X_B, Y_T, PT)), "alu"))
 
 # AprilTag post
-foot = T(P.post_foot()); static.append(("pe_poste", place(foot, p=(0.68, 0, PT)), "print"))
-prof = trimesh.creation.box(extents=(0.020, 0.020, 0.420)); prof.apply_translation((0.68, 0, PT + 0.003 + 0.21))
+foot = T(P.post_foot()); static.append(("pe_poste", place(foot, p=(0.94, 0, PT)), "print"))
+prof = trimesh.creation.box(extents=(0.020, 0.020, 0.420)); prof.apply_translation((0.94, 0, PT + 0.003 + 0.21))
 static.append(("perfil_20x20", prof, "alu"))
 R_TAG = np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1.0]])   # local X->-y? (cols: X->(0,-1,0), Y->(1,0,0), Z->z)
 R_TAG = np.column_stack([(0, -1, 0), (1, 0, 0), (0, 0, 1)]).astype(float)
-TAG_X0, TAG_Z = 0.68 - 0.019, PT + 0.300
+TAG_X0, TAG_Z = 0.94 - 0.019, PT + 0.300   # post centre x = 0.94 m; tag face 19 mm in front of it
 static.append(("placa_tag", place(T(P.tag_plate()), R_TAG, (TAG_X0, 0, TAG_Z)), "white"))
 
 # electronics: box rotated 180 deg -> P4 notch faces away from the robot, servo notch faces the rails/tower,
@@ -412,6 +413,7 @@ LB = {
     "trilho": ((-0.62, -0.27, PT + 0.03), "Trilhos-guia em funil", None),
     "trilho_l": ((-0.62, 0.27, PT + 0.03), "Trilhos-guia em funil", None),
     "caixa": ((0.090, 0.248, PT + 0.046), "Caixa: ESP32 + placa Waveshare", None),
+    "caixa_r": ((0.090, 0.248, PT + 0.046), "Caixa: ESP32 + placa Waveshare", "R"),
     "ups": ((0.33, 0.339, PT + 0.031), "Nobreak Qualitronix 12 V", None),
     "conv": ((0.194, 0.242, PT + 0.018), "Conversor 12 V → 5 V USB-C", None),
     "conex": ((0.245, 0.2925, PT + 0.015), "Cabo Y + P4 fêmea com borne", None),
@@ -420,7 +422,7 @@ LB = {
     "cap": (W(86.0, 21.0, 15.0), "Capacitor 2200 µF no borne DC+/DC−", None),
     "usbp": (W(-6.0, P.ESP_YC, P.LEDGE_Z + 3.2), "Plugue USB-C do conversor", None),
     "p4p": ((jack_w[0], jack_w[1] + 0.008, jack_w[2]), "Plugue P4 (12 V) na placa", None),
-    "mdf": ((-0.40, 0.33, PT), "Base em MDF (1,60 x 0,84 m)", None),
+    "mdf": ((-0.40, 0.33, PT), "Base em MDF (1,86 x 0,84 m)", None),
     "tag_r": ((TAG_X0 - 0.002, -0.06, TAG_Z + 0.03), "AprilTag 36h11: o robô se alinha por ela", "R"),
     "alvo": ((X_B, Y_FACE + 0.001, Z_AX), "Botão da bateria (alvo)", None),
     "pinhao": ((X_B + P.PIN_X / 1000 + 0.024, Y_T + P.PIN_Y / 1000, PT + 0.123), "Pinhão m1,5 z32 (janela)", None),
@@ -429,7 +431,7 @@ LB = {
 renders = []
 renders.append(render("01_visao_geral", "deitado", TIP_RET,
                       {"lookat": (0.0, 0.0, 0.12), "dist": 2.3, "az": -38, "el": -27},
-                      [LB["tag"], LB["servo"], LB["torre"], LB["trilho_l"], LB["caixa"], LB["conv"], LB["ups"], LB["mdf"]],
+                      [LB["tag_r"], LB["servo"], LB["torre"], LB["trilho_l"], LB["caixa"], LB["conv"], LB["ups"], LB["mdf"]],
                       "Estação de liga/desliga do Go2 — conceito v0.2"))
 renders.append(render("02_mecanismo_pressionando", "deitado", TIP_EXT,
                       {"lookat": (X_B + 0.01, 0.17, Z_AX), "dist": 0.62, "az": 205, "el": -22},
@@ -440,15 +442,15 @@ renders.append(render("03_mecanismo_recolhido", "deitado", TIP_RET,
                       [LB["alvo"], LB["servo"]],
                       "Êmbolo recolhido dentro da torre"))
 renders.append(render("04_robo_em_pe_liberado", "em_pe", TIP_RET,
-                      {"lookat": (0.05, 0.02, 0.20), "dist": 2.1, "az": -32, "el": -17},
+                      {"lookat": (0.15, 0.02, 0.20), "dist": 2.25, "az": -32, "el": -17},
                       [LB["tag"], LB["servo"], LB["trilho_l"]],
                       "Depois de ligar: o Go2 levanta e sai sem tocar em nada"))
 renders.append(render("05_vista_superior", "deitado", TIP_EXT,
-                      {"lookat": (0.0, 0.0, 0.0), "dist": 2.55, "az": 90.0, "el": -89.9},
-                      [LB["trilho"], LB["berco"], LB["embolo"], LB["caixa"], LB["tag_back"]],
+                      {"lookat": (0.10, 0.0, 0.0), "dist": 2.95, "az": 90.0, "el": -89.9},
+                      [LB["trilho"], LB["berco"], LB["embolo"], LB["caixa_r"], LB["tag_back"]],
                       "Vista de cima"))
 renders.append(render("06_suporte_sem_robo", None, TIP_EXT,
-                      {"lookat": (-0.02, 0.0, 0.10), "dist": 1.75, "az": -40, "el": -30},
+                      {"lookat": (0.06, 0.0, 0.10), "dist": 1.9, "az": -40, "el": -30},
                       [LB["tag_r"], LB["berco"], LB["embolo"], LB["servo"], LB["caixa"], LB["ups"], LB["trilho_l"]],
                       "Só o suporte (sem o robô)"))
 renders.append(render("07_eletronica_aberta", None, TIP_RET,

@@ -17,7 +17,7 @@ Todas as medidas estão em **mm** e, entre parênteses, em **cm**. As alturas s�
 | **Frente** | A borda curta onde fica o poste. O robô estacionado olha para ela |
 | **Trás** | A borda curta oposta. O robô entra por ela |
 | **Linha de centro** | Uma reta no sentido do comprimento, bem no meio da largura |
-| **X** | O centro da vaga, no meio da linha de centro. O centro do robô para em cima dele |
+| **X** | O centro da vaga, sobre a linha de centro, a 540 mm (54 cm) da borda de trás. O centro do robô para em cima dele |
 | **P** | O ponto onde fica o centro do poste |
 
 ![Visão geral de cima](../imagens/d0_visao_geral_cima.png)
@@ -35,9 +35,9 @@ Todas as medidas estão em **mm** e, entre parênteses, em **cm**. As alturas s�
 | Altura do **centro** da tag | **300 mm (30 cm)** | Explicação logo abaixo |
 | Borda de baixo e de cima da placa | 200 mm (20 cm) e 400 mm (40 cm) | Consequência da linha acima |
 | Poste | **420 mm (42 cm)** de altura, seção 20 × 20 mm (2 × 2 cm) | Sobra espaço para subir ou descer a placa |
-| Centro do poste (P) | Na linha de centro, a **120 mm (12 cm)** da borda da frente | Fica a 680 mm (68 cm) do X |
-| Face da tag até o X | **661 mm (66,1 cm)** | Vai para o software |
-| Espaço entre o nariz do robô e a tag | ≈ 330 mm (33 cm) | O robô não encosta na placa |
+| Centro do poste (P) | Na linha de centro, a **120 mm (12 cm)** da borda da frente | Fica a 940 mm (94 cm) do X |
+| Face da tag até o X | **921 mm (92,1 cm)** | Vai para o software |
+| Espaço entre o nariz do robô e a tag | ≈ 590 mm (59 cm) | O robô não encosta na placa, e a câmera vê a tag inteira em pé e deitado (ver abaixo) |
 
 ### Por que o centro da tag fica a 300 mm (30 cm)
 
@@ -48,6 +48,18 @@ A câmera frontal do Go2 fica a uns **355 mm (35,5 cm)** do chão com o robô **
 - Deitado, a tag aparece acima do meio da imagem, mas inteira. Assim o software confere a posição depois que o robô deita.
 
 300 mm (30 cm) é o meio-termo. A placa **desliza no poste**, então você ajusta olhando a câmera (passo 7).
+
+### Por que o poste fica a 940 mm (94 cm) do X
+
+A primeira versão deste projeto punha o poste a 680 mm (68 cm) do X. Num teste com um Go2 EDU real (novembro de 2026, robô no chão, centro da tag a 300 mm / 30 cm de altura), a câmera frontal mostrou isto:
+
+| Distância do X ao centro do poste | Robô em pé | Robô deitado |
+|---|---|---|
+| 680 mm (68 cm) | Tag lida, mas com a borda branca de baixo cortada | **Tag não lida**: sai pela borda de cima da imagem |
+| cerca de 830 a 850 mm (83 a 85 cm) | Tag lida, inteira | Tag lida, inteira, mas perto da borda de cima |
+| 940 mm (94 cm) | Tag lida, inteira, com folga | Tag lida, inteira, com folga |
+
+Com 680 mm (68 cm), nenhuma altura de placa servia para as duas posições: subir a placa ajudava em pé e atrapalhava deitado. O projeto usa 940 mm (94 cm) para ter folga, porque o robô muda um pouco de lugar cada vez que deita e levanta. A chapa de 1600 mm (160 cm) continua servindo: o poste fica no mesmo lugar, a 120 mm (12 cm) da borda da frente, e o X vai para trás, a 540 mm (54 cm) da borda de trás.
 
 ---
 
@@ -142,7 +154,7 @@ PETG, ponto de partida: bico 235–245 °C, mesa 75–80 °C, ventoinha 30–50%
 
 ![Passo 2](../imagens/d2_centro_da_vaga.png)
 
-1. Sobre a linha de centro, meça 800 mm (80 cm) a partir da borda de **trás** e marque. Confira pela frente: também dá 800 mm (80 cm).
+1. Sobre a linha de centro, meça **540 mm (54 cm)** a partir da borda de **trás** e marque. Confira pela frente: tem que dar 1060 mm (106 cm).
 2. Cole dois pedaços de fita amarela cruzados formando um X, com o cruzamento exatamente na marca.
 
 O **centro do robô** é o ponto no meio entre o motor do quadril dianteiro e o motor do quadril traseiro (os motores redondos grandes na lateral). Eles ficam a uns 386 mm (38,6 cm) um do outro. Você vai usar isso no fim, quando colocar o robô sobre o X para gravar a referência.
@@ -152,7 +164,7 @@ O **centro do robô** é o ponto no meio entre o motor do quadril dianteiro e o 
 ![Passo 3](../imagens/d3_posicao_do_poste.png)
 
 1. Sobre a linha de centro, meça **120 mm (12 cm)** a partir da borda da **frente** e marque um ponto: é o **P**.
-2. Confira: do X até o P tem que dar **680 mm (68 cm)**.
+2. Confira: do X até o P tem que dar **940 mm (94 cm)**.
 
 ### Passo 4 — Pé e poste
 
@@ -182,7 +194,7 @@ O **centro do robô** é o ponto no meio entre o motor do quadril dianteiro e o 
 2. Suba ou desça até o centro da tag ficar a **300 mm (30 cm)** do topo do MDF. A borda de baixo da placa fica a 200 mm (20 cm) e a de cima a 400 mm (40 cm).
 3. Apoie um esquadro na linha de centro e encoste na placa: ela tem que ficar a 90° da linha.
 4. Aperte os 2 parafusos da lateral do encaixe.
-5. Confira com a trena: do X até a face da tag tem que dar **661 mm (66,1 cm)**.
+5. Confira com a trena: do X até a face da tag tem que dar **921 mm (92,1 cm)**.
 
 ### Passo 7 — Ajuste fino olhando a câmera
 
@@ -204,7 +216,7 @@ Meça a sua montagem e entregue estes números ao Claude Code junto com a Parte 
 | Valor | Projeto | Medido na sua montagem |
 |---|---|---|
 | Lado do quadrado preto (`tag_size`) | 144 mm (14,4 cm) | |
-| Face da tag até o X | 661 mm (66,1 cm) | |
+| Face da tag até o X | 921 mm (92,1 cm) | |
 | Altura do centro da tag acima do topo do MDF | 300 mm (30 cm) | |
 | Espessura do MDF | 15–18 mm (1,5–1,8 cm) | |
 | Desvio lateral do centro da tag em relação à linha de centro | 0 mm (0 cm) | |
@@ -216,7 +228,7 @@ Meça a sua montagem e entregue estes números ao Claude Code junto com a Parte 
 Dá para começar o software sem a chapa de 1600 × 840 mm (160 × 84 cm):
 
 - parafuse o pé num pedaço de MDF de 300 × 300 mm (30 × 30 cm) e coloque um peso em cima para o poste não tombar;
-- cole a linha de centro e o X direto no chão, com o X a 680 mm (68 cm) do centro do poste;
+- cole a linha de centro e o X direto no chão, com o X a 940 mm (94 cm) do centro do poste;
 - meça a altura da tag a partir do **chão**.
 
 Quando a chapa grande chegar, o robô vai ficar 15–18 mm (1,5–1,8 cm) mais alto. Monte de novo pelos passos 1 a 6 e **grave a referência outra vez** no software.
@@ -226,11 +238,11 @@ Quando a chapa grande chegar, o robô vai ficar 15–18 mm (1,5–1,8 cm) mais a
 ## 7. Checklist
 
 - [ ] Linha de centro a 420 mm (42 cm) das duas bordas compridas
-- [ ] X a 800 mm (80 cm) das duas pontas
-- [ ] P a 120 mm (12 cm) da borda da frente, 680 mm (68 cm) do X
+- [ ] X a 540 mm (54 cm) da borda de trás e 1060 mm (106 cm) da borda da frente
+- [ ] P a 120 mm (12 cm) da borda da frente, 940 mm (94 cm) do X
 - [ ] Poste a 90° nas duas direções
 - [ ] Tag impressa a 100% e quadrado preto medido
 - [ ] Papel sem bolhas e TOPO escrito atrás
-- [ ] Tag virada para o X, centro a 300 mm (30 cm) do MDF, face a 661 mm (66,1 cm) do X
+- [ ] Tag virada para o X, centro a 300 mm (30 cm) do MDF, face a 921 mm (92,1 cm) do X
 - [ ] Placa a 90° da linha de centro
 - [ ] Valores da seção 5 anotados

@@ -1,0 +1,14 @@
+# COPIE para config.yaml (que fica fora do git) e preencha.
+url: http://192.168.1.XXX         # IP do ESP32 (o console mostra ao conectar no Wi-Fi). Dentro do contêiner
+                                   # o nome estacao-go2.local não resolve; no navegador ele funciona.
+token: troque-por-um-token         # o mesmo TOKEN_API do firmware (include/secrets.h)
+
+robo:
+  ip: 192.168.1.XXX                # IP do Orin do Go2 na rede (responde ao ping = robô ligado)
+
+tempo_ligar_s: 180                 # o Go2 leva ~2 min para inicializar
+tempo_desligar_s: 60
+
+# Comando que deita o robô e solta os motores (StandDown + Damp) antes de desligar.
+# Vazio = o programa pede para você confirmar que fez isso pelo controle.
+comando_soltar_motores: ""

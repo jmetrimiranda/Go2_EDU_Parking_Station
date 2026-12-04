@@ -18,7 +18,7 @@
   3. fazê-lo **sair**: levantar e andar de ré até o ponto de preparação, devolvendo o controle à navegação.
 - **Hardware da vaga** (construído pelo usuário):
   - chapa de MDF de 1600 × 840 mm (160 × 84 cm), 15–18 mm (1,5–1,8 cm) de espessura, deitada no chão;
-  - linha de centro com fita, no sentido do comprimento, e um **X** de fita no meio dela, que é o centro da vaga;
+  - linha de centro com fita, no sentido do comprimento, e um **X** de fita sobre ela, a 0,54 m (540 mm / 54 cm) da borda de trás, que é o centro da vaga;
   - poste na frente da vaga com uma **AprilTag tag36h11, ID 0, quadrado preto de 0,144 m (144 mm / 14,4 cm)**, virada para o X.
 - **Fora do escopo:** ligar ou desligar o robô. **Não chame `Damp` (API 1001)** em nenhum estado.
 - **Restrição:** o usuário não solda. Não proponha mudanças de hardware que exijam solda.
@@ -37,19 +37,21 @@ Defina o frame **`dock`**:
 | Elemento | Posição no frame `dock` |
 |---|---|
 | Centro do robô estacionado (projeção de `base_link` no chão) | (0, 0, 0), yaw = 0 |
-| Centro da tag | x = 0,661 m (661 mm / 66,1 cm); y = 0; z = 0,300 m (300 mm / 30 cm). Face virada para −x, ou seja, para o robô |
+| Centro da tag | x = 0,921 m (921 mm / 92,1 cm); y = 0; z = 0,300 m (300 mm / 30 cm). Face virada para −x, ou seja, para o robô |
 | Lado do quadrado preto da tag | 0,144 m (144 mm / 14,4 cm) |
-| Centro do poste | x = 0,680 m (680 mm / 68 cm), y = 0 |
-| Chapa de MDF | x de −0,800 a +0,800 m (±800 mm / ±80 cm); y de −0,420 a +0,420 m (±420 mm / ±42 cm) |
-| Pose de preparação (*staging*) | x = −1,10 m (−1100 mm / −110 cm), y = 0, yaw = 0. Fica no chão, 0,30 m (300 mm / 30 cm) atrás da borda de trás do MDF, de frente para a tag |
+| Centro do poste | x = 0,940 m (940 mm / 94 cm), y = 0 |
+| Chapa de MDF | x de −0,540 a +1,060 m (−540 a +1060 mm / −54 a +106 cm); y de −0,420 a +0,420 m (±420 mm / ±42 cm) |
+| Pose de preparação (*staging*) | x = −1,10 m (−1100 mm / −110 cm), y = 0, yaw = 0. Fica no chão, 0,56 m (560 mm / 56 cm) atrás da borda de trás do MDF, de frente para a tag |
 
 ![Vista lateral com medidas](../imagens/d6_placa_no_poste.png)
+
+**Por que 0,94 m até o poste.** Num teste com um Go2 EDU real (novembro de 2026), com o poste a 0,68 m (680 mm / 68 cm) do X, a tag saía da imagem quando o robô deitava. Com 0,85 m (850 mm / 85 cm) ou mais, ela ficou inteira em pé e deitado; o projeto usa 0,94 m (940 mm / 94 cm) para ter folga. No mesmo teste, num piso liso, o robô se deslocou alguns centímetros a cada vez que deitou e levantou (estimativa pela imagem, com a câmera sem calibração). Por isso a conferência com o robô deitado (`CONFERIR_DEITADO`, seção 6) é necessária.
 
 **Degrau do MDF.** Durante a aproximação, o robô sobe a borda de 15–18 mm (1,5–1,8 cm). A pose medida da tag oscila nesse momento. Mantenha a velocidade baixa e confie no filtro (seção 7). Verifique também se o costmap do Nav2 marca a borda do MDF ou o poste como obstáculo: a aproximação final é feita fora do Nav2, então só a pose de preparação precisa estar livre.
 
 **Convenção de eixos da tag.** Detectores diferem: no `apriltag` (C) o z da tag aponta para dentro da tag; em outros pacotes, para fora. Não presuma. Com o detector rodando, coloque a câmera de frente para a tag, olhe os eixos no RViz e só então escreva a transformação fixa `tag → dock`.
 
-**Câmera do Go2 (valores aproximados, só para começar).** Lente na frente da cabeça, cerca de 0,32 m (320 mm / 32 cm) à frente do centro do corpo e 0,044 m (44 mm / 4,4 cm) acima dele. Em pé, isso dá ~0,355 m (355 mm / 35,5 cm) acima do piso onde o robô pisa; deitado, ~0,17 m (170 mm / 17 cm). A inclinação é desconhecida. Prefira o método de **referência gravada** da seção 5, que não depende desses valores.
+**Câmera do Go2 (valores aproximados, só para começar).** Lente na frente da cabeça, cerca de 0,32 m (320 mm / 32 cm) à frente do centro do corpo e 0,044 m (44 mm / 4,4 cm) acima dele. Em pé, isso dá ~0,355 m (355 mm / 35,5 cm) acima do piso onde o robô pisa; deitado, ~0,17 m (170 mm / 17 cm). A inclinação é desconhecida. No teste de novembro de 2026, a imagem da câmera frontal veio em 1280 × 720. Prefira o método de **referência gravada** da seção 5, que não depende desses valores.
 
 ![Robô chegando ao ponto de preparação](../imagens/r4_chegando.png)
 

@@ -95,10 +95,10 @@ All heights are measured from the top of the MDF board, where the robot stands. 
 
 | Item | Value |
 |---|---|
-| Base board | MDF 1600 × 840 mm, 15–18 mm thick |
+| Base board | MDF 15–18 mm thick: 1600 × 840 mm for parking, 1860 × 840 mm for the station |
 | AprilTag | tag36h11, ID 0. Black square 144 mm, printed paper 180 × 180 mm, backing plate 200 × 200 mm |
 | Tag center height | 300 mm (adjustable: the plate slides on the post) |
-| Tag face → spot center | 661 mm (post center at 680 mm, 120 mm from the front edge) |
+| Tag face → spot center | 921 mm (post center at 940 mm, 120 mm from the front edge). At 680 mm the tag left the image with the robot lying down (test on a real Go2) |
 | Staging pose | 1100 mm behind the spot center, facing the tag |
 | Battery button (assumed) | Robot's left side, 125 mm high when lying down, 70 mm behind the body center. **Confirm on your robot before printing** |
 | Plunger drive | Pinion module 1.5, 32 teeth → 150.8 mm per servo turn. 121 mm stroke (≈ 289°) |

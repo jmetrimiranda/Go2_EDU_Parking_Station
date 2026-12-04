@@ -7,3 +7,12 @@ secrets.h
 # Python
 __pycache__/
 *.pyc
+
+# Figura de apoio feita sobre uma foto de terceiros (não publicar)
+software/go2_dock/calibracao/posicoes_tabuleiro.png
+software/go2_dock/calibracao/guia/
+software/go2_dock/calibracao/complemento_10_posicoes.png
+
+# Estação (firmware e cliente): ferramentas de compilação e configuração local com token
+.pio/
+software/estacao_go2/cliente_pc/config.yaml

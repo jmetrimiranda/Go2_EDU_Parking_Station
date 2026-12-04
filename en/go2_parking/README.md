@@ -45,15 +45,17 @@ All measurements are in **mm** and, in parentheses, in **cm**.
 |---|---|
 | MDF board | 1600 × 840 mm (160 × 84 cm), thickness 15–18 mm (1.5–1.8 cm) |
 | Centerline | Along the length, 420 mm (42 cm) from each long edge |
-| X (center of the spot) | On the centerline, 800 mm (80 cm) from each end: the middle of the board |
-| Post center (P) | On the centerline, 120 mm (12 cm) from the FRONT edge, which puts it 680 mm (68 cm) in front of the X |
+| X (center of the spot) | On the centerline, 540 mm (54 cm) from the BACK edge and 1060 mm (106 cm) from the FRONT edge |
+| Post center (P) | On the centerline, 120 mm (12 cm) from the FRONT edge, which puts it 940 mm (94 cm) in front of the X |
 | Post | 420 mm (42 cm) tall, 20 × 20 mm (2 × 2 cm) cross-section |
 | Tag plate | 200 × 200 mm (20 × 20 cm) |
 | Tag paper | 180 × 180 mm (18 × 18 cm) |
 | Black square of the tag | 144 mm (14.4 cm) |
 | Tag center | 300 mm (30 cm) above the top of the MDF |
-| Tag face to the X | 661 mm (66.1 cm) |
-| Staging point (on the floor) | 1100 mm (110 cm) behind the X, i.e. 300 mm (30 cm) behind the back edge of the MDF |
+| Tag face to the X | 921 mm (92.1 cm) |
+| Staging point (on the floor) | 1100 mm (110 cm) behind the X, i.e. 560 mm (56 cm) behind the back edge of the MDF |
+
+> **Why the X is not in the middle of the board (November 2026):** in a test with a real Go2 EDU, with the post 680 mm (68 cm) from the X, the camera could not see the whole tag with the robot lying down. With the post 850 mm (85 cm) or farther away, the tag stayed whole with the robot standing and lying down; the project uses 940 mm (94 cm) to leave some margin. The post is still 120 mm (12 cm) from the front edge; the X moved back.
 
 **Front** is the post side. **Back** is the side the robot enters from. The robot walks in forwards, facing the tag.
 

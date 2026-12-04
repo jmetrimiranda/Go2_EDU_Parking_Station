@@ -62,7 +62,7 @@ Se algo for diferente:
 
 | Item | Quantidade |
 |---|---|
-| MDF 15–18 mm, 1600 × 840 mm | 1 chapa |
+| MDF 15–18 mm, 1860 × 840 mm | 1 chapa |
 | Parafusos para madeira 4 × 20 mm, cabeça chata | ~36 |
 | Parafusos autoatarraxantes M2,5 × 6 mm | 4 (placa da Waveshare) |
 | Fita dupla face de espuma | ESP32 nos apoios, servo na torre |
@@ -79,7 +79,7 @@ Se algo for diferente:
 |---|---|---|---|---|---|
 | `01_torre_servo.stl` | 1 | PETG | 120 × 90 × 154 | 305 g | Em pé, como abre. 4 paredes, 25% de preenchimento. Suporte **só** na cavidade do pinhão (aparece pela janela lateral). O vão de baixo tem teto em 45° e dispensa suporte |
 | `02_cremalheira_dedo.stl` | 1 | PETG | 187 × 15 × 12 | 38 g | Deitada, como abre. **100%** de preenchimento |
-| `03_pinhao_m1.5_z32.stl` | 1 | PETG | Ø51 × 8 | 16 g | Deitado. Camada 0,12–0,16 mm, **100%** de preenchimento |
+| `03_pinhao_m1.5_z32.stl` | 1 | PETG | Ø51 × 8 | 14 g | Deitado, com a **face lisa (lado do horn) na mesa** e o rebaixo para cima. Camada 0,12–0,16 mm, **100%** de preenchimento |
 | `04_ponta_dedo_TPU.stl` | 1 | TPU (ou PETG) | Ø12 × 15 | 1 g | Ponta arredondada, encaixa no furo de 5,2 mm do êmbolo |
 | `04b_ponta_larga_20mm.stl` | 1 | PETG | Ø20 × 13 | 3 g | Opcional: dá mais tolerância se o robô parar alguns mm fora do lugar |
 | `05_berco_esquerdo.stl` / `06_berco_direito.stl` | 1 + 1 | PETG | 200 × 124 × 85 | 189 g cada | Sem suporte |
@@ -98,8 +98,8 @@ Pasta `stl/referencia/`: o conjunto montado, só para visualizar no fatiador. **
 
 ### 5.1 Base e berço
 
-1. Corte o MDF em 1600 × 840 mm. Se quiser, chanfre a borda de entrada como rampa.
-2. Risque a **linha de centro** no comprimento e marque o **centro do berço** a 800 mm de cada ponta. Todas as medidas da planta partem desse ponto.
+1. Corte o MDF em 1860 × 840 mm. Se quiser, chanfre a borda de entrada como rampa.
+2. Risque a **linha de centro** no comprimento e marque o **centro do berço** a 800 mm da borda de trás (a da entrada) e 1060 mm da borda da frente. Todas as medidas da planta partem desse ponto.
 3. Berço: as duas metades lado a lado, uma de cada lado da linha de centro, cobrindo x de −125 a +75 mm. Use 4 parafusos 4 × 20 por metade.
 4. Trilhos retos: um de cada lado, com a face interna a **175 mm** da linha de centro (350 mm entre eles), de x = −500 a +300 mm. Funil: de x = −500 até a boca em x = −740 mm, abrindo até 325 mm da linha de centro (200 + 83 mm de trilho por lado).
 
@@ -108,7 +108,7 @@ Pasta `stl/referencia/`: o conjunto montado, só para visualizar no fatiador. **
 **Sequência de montagem**
 
 1. **Posicione a torre** no lado esquerdo do robô: a face de onde sai o êmbolo virada para a linha de centro e a **205 mm** dela; o eixo do êmbolo em x = **−70 mm**. Parafuse pelos 4 rasgos da base sem apertar tudo ainda.
-2. **Pinhão no horn.** Prenda o horn metálico do servo no pinhão (4 furos num círculo de 16 mm). Se a furação do seu horn não bater, cole com epóxi e me avise para ajustar a peça.
+2. **Pinhão no horn.** Encoste o horn metálico na face lisa do pinhão e prenda com os 4 parafusos **M3 × 6** que vêm com o servo, colocados pelo lado do rebaixo (a aba de 3 mm deixa 3 mm de rosca no horn). Os furos ficam num círculo de 13,4 mm (aceitam 12,8 a 14,0). Se a furação do seu horn não bater, cole com epóxi e me avise para ajustar a peça.
 3. **Servo em cima da torre.** Encaixe o servo no rebaixo do topo, com o eixo (spline) para baixo, passando pelo furo. Prenda com fita dupla face de espuma e duas abraçadeiras.
 4. **Coloque o servo na posição "recolhido".** Com o firmware da Parte 4 gravado, use o comando para levar o servo ao passo **400** (`posicionar 400`). Assim o curso inteiro fica entre os passos 400 e ~3690, sem passar pelo 0/4095.
 5. **Êmbolo.** Entre com a cremalheira pela face de trás da torre, dentes virados para o lado do pinhão, até a ponta ficar ~10 mm para dentro da face da frente.
@@ -123,7 +123,7 @@ Pasta `stl/referencia/`: o conjunto montado, só para visualizar no fatiador. **
 1. Parafuse a caixa no MDF ao lado da torre (2 parafusos no fundo), na posição da planta: a abertura do cabo do servo fica virada para o lado do robô, perto da torre.
 2. **Placa da Waveshare** sobre os 4 pinos de apoio (M2,5 × 6 ou fita dupla face). O conector P4 fica virado para a abertura de trás.
 3. **Os dois jumpers amarelos na fileira A** (UART ~ SERVO).
-4. **Capacitor** no borne verde: perna longa no **DC+**, lado da faixa clara no **DC−**. Dobre as pernas para ele ficar deitado.
+4. **Capacitor** no borne verde: perna longa no **DC+**, lado da faixa clara no **DC−**. Na placa V1.1 a marcação está impressa acima do borne: **DC+** é o parafuso do lado do plugue P4, **DC−** o do lado do USB-C. Dobre as pernas para ele ficar deitado. Fotos de uma montagem conferida: [`software/estacao_go2/README.md`](../../../software/estacao_go2/README.md#11-fotos-de-exemplo-montagem-conferida).
 5. **ESP32** sobre os dois apoios altos, com os pinos para baixo e o USB-C virado para a abertura lateral. Prenda com fita dupla face nas pontas da placa.
 6. **Jumpers:** TX2 (GPIO17) do ESP32 → TX da placa; RX2 (GPIO16) → RX; GND → GND. Os nomes estão impressos nas duas placas.
 7. **Cabo do servo:** sai pela abertura da caixa e sobe até o servo, na porta D V G.
@@ -159,5 +159,5 @@ Depois disso, coloque o Go2 **desligado e deitado** à mão no berço, rode `enc
 
 - Para **desligar**, o robô tem que estar **deitado**: desligado em pé, ele cai.
 - Mantenha os dedos longe do êmbolo quando o ESP32 estiver ligado.
-- O torque fica limitado no firmware (~25%). Não aumente sem necessidade.
+- O torque fica limitado no firmware (padrão 40%, ajustável pela página do ESP32). Acima de 80% o próprio servo corta a força depois de 2 s; para o toque longo use no máximo 70%.
 - A estação não carrega a bateria. Não ligue nada aos contatos de carga do robô.

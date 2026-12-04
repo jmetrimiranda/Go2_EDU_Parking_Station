@@ -64,7 +64,7 @@ Prices are in Brazilian reais (BRL), from Mercado Livre on 2026-10-31.
 
 | Item | Quantity |
 |---|---|
-| MDF 15–18 mm, 1600 × 840 mm | 1 sheet |
+| MDF 15–18 mm, 1860 × 840 mm | 1 sheet |
 | Wood screws 4 × 20 mm, flat head | ~36 |
 | M2.5 × 6 mm self-tapping screws | 4 (Waveshare board) |
 | Double-sided foam tape | ESP32 on its supports, servo on the tower |
@@ -81,7 +81,7 @@ Prices are in Brazilian reais (BRL), from Mercado Livre on 2026-10-31.
 |---|---|---|---|---|---|
 | `01_servo_tower.stl` | 1 | PETG | 120 × 90 × 154 | 305 g | Upright, as it opens. 4 walls, 25% infill. Supports **only** in the pinion cavity (visible through the side window). The bottom recess has a 45° roof and needs no support |
 | `02_rack_plunger.stl` | 1 | PETG | 187 × 15 × 12 | 38 g | Lying flat, as it opens. **100%** infill |
-| `03_pinion_m1.5_z32.stl` | 1 | PETG | Ø51 × 8 | 16 g | Lying flat. 0.12–0.16 mm layer, **100%** infill |
+| `03_pinion_m1.5_z32.stl` | 1 | PETG | Ø51 × 8 | 14 g | Lying flat with the **flat face (horn side) on the bed** and the recess facing up. 0.12–0.16 mm layer, **100%** infill |
 | `04_plunger_tip_TPU.stl` | 1 | TPU (or PETG) | Ø12 × 15 | 1 g | Rounded tip, fits into the plunger's 5.2 mm hole |
 | `04b_wide_tip_20mm.stl` | 1 | PETG | Ø20 × 13 | 3 g | Optional: gives more tolerance if the robot stops a few mm out of place |
 | `05_cradle_left.stl` / `06_cradle_right.stl` | 1 + 1 | PETG | 200 × 124 × 85 | 189 g each | No supports |
@@ -100,8 +100,8 @@ Prices are in Brazilian reais (BRL), from Mercado Livre on 2026-10-31.
 
 ### 5.1 Base and cradle
 
-1. Cut the MDF to 1600 × 840 mm. If you like, chamfer the entry edge as a ramp.
-2. Draw the **centerline** along the length and mark the **cradle center** 800 mm from each end. All plan dimensions start from this point.
+1. Cut the MDF to 1860 × 840 mm. If you like, chamfer the entry edge as a ramp.
+2. Draw the **centerline** along the length and mark the **cradle center** 800 mm from the back edge (the entry side) and 1060 mm from the front edge. All plan dimensions start from this point.
 3. Cradle: the two halves side by side, one on each side of the centerline, covering x from −125 to +75 mm. Use 4 × 4 × 20 screws per half.
 4. Straight rails: one on each side, with the inner face **175 mm** from the centerline (350 mm between them), from x = −500 to +300 mm. Funnel: from x = −500 to the mouth at x = −740 mm, opening to 325 mm from the centerline (200 + 83 mm of rail per side).
 
@@ -110,7 +110,7 @@ Prices are in Brazilian reais (BRL), from Mercado Livre on 2026-10-31.
 **Assembly sequence**
 
 1. **Position the tower** on the robot's left side: the face the plunger comes out of facing the centerline and **205 mm** from it; the plunger axis at x = **−70 mm**. Screw it down through the 4 slots in the base without fully tightening yet.
-2. **Pinion on the horn.** Fix the servo's metal horn to the pinion (4 holes on a 16 mm circle). If your horn's hole pattern does not match, glue it with epoxy and let me know so I can adjust the part.
+2. **Pinion on the horn.** Put the metal horn against the flat face of the pinion and fasten it with the 4 **M3 × 6** screws that ship with the servo, inserted from the recessed side (the 3 mm flange leaves 3 mm of thread in the horn). The holes are on a 13.4 mm circle (they accept 12.8 to 14.0). If your horn's hole pattern does not match, glue it with epoxy and let me know so I can adjust the part.
 3. **Servo on top of the tower.** Seat the servo in the recess at the top, with the shaft (spline) pointing down through the hole. Secure it with double-sided foam tape and two cable ties.
 4. **Put the servo in the "retracted" position.** With the Part 4 firmware flashed, use the command to bring the servo to step **400** (`move_to 400`). This keeps the whole stroke between steps 400 and ~3690, without crossing 0/4095.
 5. **Plunger.** Insert the rack through the back face of the tower, teeth facing the pinion side, until the tip is ~10 mm inside the front face.
@@ -125,7 +125,7 @@ Prices are in Brazilian reais (BRL), from Mercado Livre on 2026-10-31.
 1. Screw the box to the MDF next to the tower (2 screws in the bottom), at the position shown on the plan: the servo cable opening faces the robot side, near the tower.
 2. **Waveshare board** on the 4 standoffs (M2.5 × 6 or double-sided tape). The P4 connector faces the rear opening.
 3. **Both yellow jumpers on row A** (UART ~ SERVO).
-4. **Capacitor** in the green screw terminal: long leg in **DC+**, the side with the light stripe in **DC−**. Bend the legs so it lies flat.
+4. **Capacitor** in the green screw terminal: long leg in **DC+**, the side with the light stripe in **DC−**. On board V1.1 the marking is printed above the terminal: **DC+** is the screw on the P4 jack side, **DC−** the one on the USB-C side. Bend the legs so it lies flat. Photos of a checked assembly (in Portuguese): [`software/estacao_go2/README.md`](../../../software/estacao_go2/README.md#11-fotos-de-exemplo-montagem-conferida).
 5. **ESP32** on the two tall supports, pins facing down and the USB-C facing the side opening. Secure it with double-sided tape at the ends of the board.
 6. **Jumpers:** ESP32 TX2 (GPIO17) → board TX; RX2 (GPIO16) → RX; GND → GND. The names are printed on both boards.
 7. **Servo cable:** exits through the box opening and runs up to the servo, on the D V G port.
@@ -161,5 +161,5 @@ After that, place the Go2 **powered off and lying down** in the cradle by hand, 
 
 - To **power off**, the robot must be **lying down**: if it is powered off while standing, it falls.
 - Keep your fingers away from the plunger when the ESP32 is powered.
-- Torque is limited in the firmware (~25%). Do not increase it unless necessary.
+- Torque is limited in the firmware (default 40%, adjustable from the ESP32 web page). Above 80% the servo itself cuts the torque after 2 s; use at most 70% for the long press.
 - The station does not charge the battery. Do not connect anything to the robot's charging contacts.

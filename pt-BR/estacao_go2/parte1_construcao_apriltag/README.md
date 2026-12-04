@@ -21,19 +21,25 @@ Todas as alturas são medidas a partir do **topo do MDF**, que é onde o robô p
 | Altura do **centro** da tag | **300 mm** | Ver explicação abaixo |
 | Borda de baixo e de cima da placa | 200 mm e 400 mm | — |
 | Poste (haste vertical) | **420 mm** de comprimento, seção 20 × 20 mm | Deixa 20 mm acima da placa e permite ajustar a altura |
-| Posição do poste | No eixo central, centro do poste a **680 mm** do centro do berço (120 mm da borda da frente do MDF) | — |
-| Face da tag até o centro do berço | **661 mm** | Vai para o software |
-| Espaço livre entre o nariz do robô e a tag | ≈ 330 mm | O robô não encosta na placa |
+| Posição do poste | No eixo central, centro do poste a **940 mm** do centro do berço (120 mm da borda da frente do MDF) | — |
+| Face da tag até o centro do berço | **921 mm** | Vai para o software |
+| Espaço livre entre o nariz do robô e a tag | ≈ 590 mm | O robô não encosta na placa, e a câmera vê a tag inteira em pé e deitado (ver abaixo) |
 
 ### Por que o centro fica a 300 mm
 
 Medi a câmera frontal no modelo 3D oficial. Com o robô **em pé**, a câmera fica a uns **355 mm** do chão (estimado: o Go2 tem 40 cm de altura total em pé). Com o robô **deitado**, ela fica a uns **170 mm**.
 
 - Em pé, chegando de 1,5 m de distância, a tag fica praticamente na altura da câmera.
-- Em pé, já na posição final (a ~33 cm da tag), a tag fica um pouco abaixo do centro da imagem.
+- Em pé, já na posição final (a ~59 cm da tag), a tag fica um pouco abaixo do centro da imagem.
 - Deitado, a tag fica acima do centro da imagem, mas ainda inteira. Isso permite conferir a posição depois que o robô deita.
 
 300 mm é o meio-termo. A placa **desliza no poste**, então você ajusta olhando a imagem da câmera (passo 7 da montagem).
+
+### Por que o poste fica a 940 mm
+
+A versão anterior punha o poste a 680 mm do centro do berço. Num teste com um Go2 EDU real (novembro de 2026), feito na vaga de estacionamento, com o robô no chão e o centro da tag a 300 mm, a câmera não via a tag inteira com o robô deitado a 680 mm. Com 850 mm ou mais, a tag ficou inteira em pé e deitado; o projeto usa 940 mm para ter folga. Para isso a chapa passou de 1600 para **1860 mm**: berço, trilhos e mecanismo ficam no mesmo lugar, e o poste vai 260 mm para a frente.
+
+O teste foi feito com o robô deitado no chão, não no berço. Confira no passo 7 com o robô deitado no berço.
 
 ---
 
@@ -86,8 +92,8 @@ Ela precisa ser **rígida e perfeitamente plana**. Qualquer curvatura distorce a
 
 ## 3. Montagem passo a passo
 
-1. **Risque a linha de centro no MDF**, no sentido do comprimento (1600 mm), e marque o centro do berço. Veja a planta em `../imagens/planta_base_cotas.png`.
-2. **Marque o centro do poste** sobre a linha de centro, a **680 mm** do centro do berço, na direção para onde o robô olha (120 mm da borda da frente).
+1. **Risque a linha de centro no MDF**, no sentido do comprimento (1860 mm), e marque o centro do berço a 800 mm da borda de trás (a da entrada), ou seja, a 1060 mm da borda da frente. Veja a planta em `../imagens/planta_base_cotas.png`.
+2. **Marque o centro do poste** sobre a linha de centro, a **940 mm** do centro do berço, na direção para onde o robô olha (120 mm da borda da frente).
 3. **Fixe o pé** (peça 09 ou cantoneira) com o centro do encaixe nessa marca.
 4. **Coloque o poste** e confira com um esquadro que ele está a 90° do MDF nas duas direções.
 5. **Cole a tag na placa.** Recorte o papel nas marcas cinzas (180 × 180 mm), centralize na placa e passe a mão do centro para fora para tirar bolhas. Escreva "TOPO" atrás da placa, do lado de cima da tag: girar a tag muda o referencial calculado pelo software.
@@ -107,7 +113,7 @@ Meça a sua montagem real e entregue estes números ao Claude Code junto com a e
 | Valor | Projeto | Medido na sua montagem |
 |---|---|---|
 | Lado do quadrado preto (`tag_size`) | 0,144 m | |
-| Distância da face da tag até o centro do berço | 0,661 m | |
+| Distância da face da tag até o centro do berço | 0,921 m | |
 | Altura do centro da tag acima do topo do MDF | 0,300 m | |
 | Espessura do MDF | 15–18 mm | |
 | A tag está na linha de centro? (desvio lateral) | 0 mm | |
@@ -116,6 +122,6 @@ Meça a sua montagem real e entregue estes números ao Claude Code junto com a e
 
 - [ ] Tag impressa a 100% e quadrado preto medido
 - [ ] Placa plana, papel sem bolhas, "TOPO" marcado atrás
-- [ ] Poste no prumo, a 680 mm do centro, na linha de centro
+- [ ] Poste no prumo, a 940 mm do centro, na linha de centro
 - [ ] Placa a 90° da linha de centro, centro da tag a 300 mm
 - [ ] Valores medidos anotados para a Parte 2

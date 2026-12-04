@@ -21,19 +21,25 @@ All heights are measured from the **top of the MDF**, which is where the robot s
 | Height of the tag **center** | **300 mm** | See the explanation below |
 | Bottom and top edges of the plate | 200 mm and 400 mm | — |
 | Post (vertical rod) | **420 mm** long, 20 × 20 mm section | Leaves 20 mm above the plate and allows height adjustment |
-| Post position | On the center axis, post center **680 mm** from the cradle center (120 mm from the front edge of the MDF) | — |
-| Tag face to cradle center | **661 mm** | Goes into the software |
-| Free space between the robot's nose and the tag | ≈ 330 mm | The robot does not touch the plate |
+| Post position | On the center axis, post center **940 mm** from the cradle center (120 mm from the front edge of the MDF) | — |
+| Tag face to cradle center | **921 mm** | Goes into the software |
+| Free space between the robot's nose and the tag | ≈ 590 mm | The robot does not touch the plate, and the camera sees the whole tag standing and lying down (see below) |
 
 ### Why the center is at 300 mm
 
 I measured the front camera on the official 3D model. With the robot **standing**, the camera is about **355 mm** above the floor (estimated: the Go2 is 40 cm tall overall when standing). With the robot **lying down**, it is about **170 mm**.
 
 - Standing, approaching from 1.5 m away, the tag is practically at camera height.
-- Standing, already in the final position (~33 cm from the tag), the tag is slightly below the center of the image.
+- Standing, already in the final position (~59 cm from the tag), the tag is slightly below the center of the image.
 - Lying down, the tag is above the center of the image, but still fully visible. This allows the position to be checked after the robot lies down.
 
 300 mm is the compromise. The plate **slides on the post**, so you adjust it while looking at the camera image (assembly step 7).
+
+### Why the post is at 940 mm
+
+The previous version put the post 680 mm from the cradle center. In a test with a real Go2 EDU (November 2026), done on the parking spot with the robot on the floor and the tag center at 300 mm, the camera could not see the whole tag with the robot lying down at 680 mm. At 850 mm or farther, the tag stayed whole standing and lying down; the project uses 940 mm to leave some margin. For that, the board went from 1600 to **1860 mm**: cradle, rails and mechanism stay where they were, and the post moves 260 mm forward.
+
+The test was done with the robot lying on the floor, not in the cradle. Check it in step 7 with the robot lying in the cradle.
 
 ---
 
@@ -86,8 +92,8 @@ It must be **rigid and perfectly flat**. Any curvature distorts the tag and the 
 
 ## 3. Step-by-step assembly
 
-1. **Draw the centerline on the MDF**, along the length (1600 mm), and mark the cradle center. See the plan in `../images/base_plan_dimensions.png`.
-2. **Mark the post center** on the centerline, **680 mm** from the cradle center, in the direction the robot faces (120 mm from the front edge).
+1. **Draw the centerline on the MDF**, along the length (1860 mm), and mark the cradle center 800 mm from the back edge (the entry side), i.e. 1060 mm from the front edge. See the plan in `../images/base_plan_dimensions.png`.
+2. **Mark the post center** on the centerline, **940 mm** from the cradle center, in the direction the robot faces (120 mm from the front edge).
 3. **Fix the foot** (part 09 or angle bracket) with the center of the socket on that mark.
 4. **Insert the post** and check with a square that it is at 90° to the MDF in both directions.
 5. **Glue the tag to the plate.** Cut the paper along the gray marks (180 × 180 mm), center it on the plate and smooth it from the center outwards to remove bubbles. Write "TOP" on the back of the plate, on the top side of the tag: rotating the tag changes the reference frame computed by the software.
@@ -107,7 +113,7 @@ Measure your actual build and hand these numbers to Claude Code together with th
 | Value | Design | Measured on your build |
 |---|---|---|
 | Side of the black square (`tag_size`) | 0.144 m | |
-| Distance from the tag face to the cradle center | 0.661 m | |
+| Distance from the tag face to the cradle center | 0.921 m | |
 | Height of the tag center above the top of the MDF | 0.300 m | |
 | MDF thickness | 15–18 mm | |
 | Is the tag on the centerline? (lateral offset) | 0 mm | |
@@ -116,6 +122,6 @@ Measure your actual build and hand these numbers to Claude Code together with th
 
 - [ ] Tag printed at 100% and black square measured
 - [ ] Plate flat, paper without bubbles, "TOP" marked on the back
-- [ ] Post plumb, 680 mm from the center, on the centerline
+- [ ] Post plumb, 940 mm from the center, on the centerline
 - [ ] Plate at 90° to the centerline, tag center at 300 mm
 - [ ] Measured values written down for Part 2

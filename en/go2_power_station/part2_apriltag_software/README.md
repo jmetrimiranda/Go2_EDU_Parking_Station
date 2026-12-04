@@ -31,7 +31,7 @@ Define the **`dock`** frame:
 | Element | Position in the `dock` frame |
 |---|---|
 | Center of the parked robot (projection of `base_link` on the floor) | (0, 0, 0), yaw = 0 |
-| Tag center | (0.661, 0, 0.300) m, face pointing toward −x (toward the robot) |
+| Tag center | (0.921, 0, 0.300) m, face pointing toward −x (toward the robot) |
 | Tag: black square side | 0.144 m |
 | Staging pose | (−1.10, 0, 0), yaw = 0. The robot stands 1.1 m back, facing the tag |
 | Funnel mouth | x = −0.74 m; usable width 0.65 m |

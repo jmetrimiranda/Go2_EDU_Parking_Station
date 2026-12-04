@@ -18,7 +18,7 @@
   3. make it **leave**: stand up and walk backward to the staging point, handing control back to navigation.
 - **Parking spot hardware** (built by the user):
   - an MDF sheet of 1600 × 840 mm (160 × 84 cm), 15–18 mm (1.5–1.8 cm) thick, lying on the floor;
-  - a taped centerline along the length, and a taped **X** in the middle of it, which is the center of the parking spot;
+  - a taped centerline along the length, and a taped **X** on it, 0.54 m (540 mm / 54 cm) from the back edge, which is the center of the parking spot;
   - a post at the front of the spot with an **AprilTag tag36h11, ID 0, black square of 0.144 m (144 mm / 14.4 cm)**, facing the X.
 - **Out of scope:** powering the robot on or off. **Do not call `Damp` (API 1001)** in any state.
 - **Constraint:** the user does not solder. Do not propose hardware changes that require soldering.
@@ -37,19 +37,21 @@ Define the **`dock`** frame:
 | Element | Position in the `dock` frame |
 |---|---|
 | Center of the parked robot (projection of `base_link` on the floor) | (0, 0, 0), yaw = 0 |
-| Tag center | x = 0.661 m (661 mm / 66.1 cm); y = 0; z = 0.300 m (300 mm / 30 cm). Face pointing toward −x, i.e. toward the robot |
+| Tag center | x = 0.921 m (921 mm / 92.1 cm); y = 0; z = 0.300 m (300 mm / 30 cm). Face pointing toward −x, i.e. toward the robot |
 | Side of the tag's black square | 0.144 m (144 mm / 14.4 cm) |
-| Post center | x = 0.680 m (680 mm / 68 cm), y = 0 |
-| MDF sheet | x from −0.800 to +0.800 m (±800 mm / ±80 cm); y from −0.420 to +0.420 m (±420 mm / ±42 cm) |
-| Staging pose | x = −1.10 m (−1100 mm / −110 cm), y = 0, yaw = 0. It is on the floor, 0.30 m (300 mm / 30 cm) behind the rear edge of the MDF, facing the tag |
+| Post center | x = 0.940 m (940 mm / 94 cm), y = 0 |
+| MDF sheet | x from −0.540 to +1.060 m (−540 to +1060 mm / −54 to +106 cm); y from −0.420 to +0.420 m (±420 mm / ±42 cm) |
+| Staging pose | x = −1.10 m (−1100 mm / −110 cm), y = 0, yaw = 0. It is on the floor, 0.56 m (560 mm / 56 cm) behind the rear edge of the MDF, facing the tag |
 
 ![Side view with dimensions](../images/d6_plate_on_post.png)
+
+**Why 0.94 m to the post.** In a test with a real Go2 EDU (November 2026), with the post 0.68 m (680 mm / 68 cm) from the X, the tag went out of the image when the robot lay down. At 0.85 m (850 mm / 85 cm) or farther, it stayed whole standing and lying down; the project uses 0.94 m (940 mm / 94 cm) to leave some margin. In the same test, on a smooth floor, the robot shifted a few centimeters each time it lay down and stood up (estimated from the image, with an uncalibrated camera). That is why the lying-down check (`VERIFY_LYING`, section 6) is needed.
 
 **MDF step.** During the approach, the robot climbs the 15–18 mm (1.5–1.8 cm) edge. The measured tag pose oscillates at that moment. Keep the speed low and rely on the filter (section 7). Also check whether the Nav2 costmap marks the MDF edge or the post as an obstacle: the final approach is done outside Nav2, so only the staging pose needs to be free.
 
 **Tag axis convention.** Detectors differ: in `apriltag` (C) the tag's z points into the tag; in other packages, out of it. Do not assume. With the detector running, place the camera facing the tag, look at the axes in RViz, and only then write the fixed `tag → dock` transform.
 
-**Go2 camera (approximate values, just to get started).** Lens at the front of the head, about 0.32 m (320 mm / 32 cm) ahead of the body center and 0.044 m (44 mm / 4.4 cm) above it. Standing, that gives ~0.355 m (355 mm / 35.5 cm) above the surface the robot stands on; lying down, ~0.17 m (170 mm / 17 cm). The tilt is unknown. Prefer the **recorded reference** method in section 5, which does not depend on these values.
+**Go2 camera (approximate values, just to get started).** Lens at the front of the head, about 0.32 m (320 mm / 32 cm) ahead of the body center and 0.044 m (44 mm / 4.4 cm) above it. Standing, that gives ~0.355 m (355 mm / 35.5 cm) above the surface the robot stands on; lying down, ~0.17 m (170 mm / 17 cm). The tilt is unknown. In the November 2026 test, the front camera image was 1280 × 720. Prefer the **recorded reference** method in section 5, which does not depend on these values.
 
 ![Robot arriving at the staging point](../images/r4_arriving.png)
 

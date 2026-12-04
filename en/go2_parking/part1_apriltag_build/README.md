@@ -17,7 +17,7 @@ All measurements are in **mm** and, in parentheses, in **cm**. Heights are measu
 | **Front** | The short edge where the post goes. The parked robot faces it |
 | **Back** | The opposite short edge. The robot enters from it |
 | **Centerline** | A straight line along the length, exactly in the middle of the width |
-| **X** | The center of the spot, in the middle of the centerline. The robot's center stops over it |
+| **X** | The center of the spot, on the centerline, 540 mm (54 cm) from the back edge. The robot's center stops over it |
 | **P** | The point where the center of the post goes |
 
 ![Top overview](../images/d0_top_overview.png)
@@ -35,9 +35,9 @@ All measurements are in **mm** and, in parentheses, in **cm**. Heights are measu
 | Height of the tag **center** | **300 mm (30 cm)** | Explanation right below |
 | Bottom and top edges of the plate | 200 mm (20 cm) and 400 mm (40 cm) | Follows from the line above |
 | Post | **420 mm (42 cm)** tall, 20 × 20 mm (2 × 2 cm) cross-section | Leaves room to raise or lower the plate |
-| Post center (P) | On the centerline, **120 mm (12 cm)** from the front edge | It ends up 680 mm (68 cm) from the X |
-| Tag face to the X | **661 mm (66.1 cm)** | Goes into the software |
-| Gap between the robot's nose and the tag | ≈ 330 mm (33 cm) | The robot does not touch the plate |
+| Post center (P) | On the centerline, **120 mm (12 cm)** from the front edge | It ends up 940 mm (94 cm) from the X |
+| Tag face to the X | **921 mm (92.1 cm)** | Goes into the software |
+| Gap between the robot's nose and the tag | ≈ 590 mm (59 cm) | The robot does not touch the plate, and the camera sees the whole tag standing and lying down (see below) |
 
 ### Why the tag center is at 300 mm (30 cm)
 
@@ -48,6 +48,18 @@ The Go2's front camera is about **355 mm (35.5 cm)** above the floor with the ro
 - Lying down, the tag appears above the middle of the image, but whole. This lets the software check the position after the robot lies down.
 
 300 mm (30 cm) is the compromise. The plate **slides on the post**, so you adjust it while watching the camera (step 7).
+
+### Why the post is 940 mm (94 cm) from the X
+
+The first version of this project put the post 680 mm (68 cm) from the X. In a test with a real Go2 EDU (November 2026, robot on the floor, tag center 300 mm / 30 cm high), the front camera showed this:
+
+| Distance from the X to the post center | Robot standing | Robot lying down |
+|---|---|---|
+| 680 mm (68 cm) | Tag read, but its bottom white border was cut off | **Tag not read**: it goes out through the top of the image |
+| about 830 to 850 mm (83 to 85 cm) | Tag read, whole | Tag read, whole, but close to the top edge |
+| 940 mm (94 cm) | Tag read, whole, with margin | Tag read, whole, with margin |
+
+At 680 mm (68 cm), no plate height worked for both positions: raising the plate helped standing and hurt lying down. The project uses 940 mm (94 cm) to leave some margin, because the robot shifts a little each time it lies down and stands up. The 1600 mm (160 cm) board still works: the post stays where it was, 120 mm (12 cm) from the front edge, and the X moves back, 540 mm (54 cm) from the back edge.
 
 ---
 
@@ -142,7 +154,7 @@ PETG, starting point: nozzle 235–245 °C, bed 75–80 °C, fan 30–50%. On th
 
 ![Step 2](../images/d2_spot_center.png)
 
-1. On the centerline, measure 800 mm (80 cm) from the **back** edge and mark it. Check from the front: it is also 800 mm (80 cm).
+1. On the centerline, measure **540 mm (54 cm)** from the **back** edge and mark it. Check from the front: it must be 1060 mm (106 cm).
 2. Stick two pieces of yellow tape crossed to form an X, with the crossing exactly on the mark.
 
 The **robot's center** is the point midway between the front hip motor and the rear hip motor (the large round motors on the side). They are about 386 mm (38.6 cm) apart. You will use this at the end, when you place the robot over the X to record the reference.
@@ -152,7 +164,7 @@ The **robot's center** is the point midway between the front hip motor and the r
 ![Step 3](../images/d3_post_position.png)
 
 1. On the centerline, measure **120 mm (12 cm)** from the **front** edge and mark a point: this is **P**.
-2. Check: from the X to P it must be **680 mm (68 cm)**.
+2. Check: from the X to P it must be **940 mm (94 cm)**.
 
 ### Step 4 — Foot and post
 
@@ -182,7 +194,7 @@ The **robot's center** is the point midway between the front hip motor and the r
 2. Raise or lower it until the tag center is **300 mm (30 cm)** above the top of the MDF. The bottom edge of the plate is then at 200 mm (20 cm) and the top edge at 400 mm (40 cm).
 3. Rest a square on the centerline and against the plate: it must be at 90° to the line.
 4. Tighten the 2 screws on the side of the clip.
-5. Check with the tape measure: from the X to the tag face it must be **661 mm (66.1 cm)**.
+5. Check with the tape measure: from the X to the tag face it must be **921 mm (92.1 cm)**.
 
 ### Step 7 — Fine adjustment using the camera
 
@@ -204,7 +216,7 @@ Measure your build and give these numbers to Claude Code together with Part 2.
 | Value | Design | Measured on your build |
 |---|---|---|
 | Side of the black square (`tag_size`) | 144 mm (14.4 cm) | |
-| Tag face to the X | 661 mm (66.1 cm) | |
+| Tag face to the X | 921 mm (92.1 cm) | |
 | Height of the tag center above the top of the MDF | 300 mm (30 cm) | |
 | MDF thickness | 15–18 mm (1.5–1.8 cm) | |
 | Lateral offset of the tag center from the centerline | 0 mm (0 cm) | |
@@ -216,7 +228,7 @@ Measure your build and give these numbers to Claude Code together with Part 2.
 You can start on the software without the 1600 × 840 mm (160 × 84 cm) board:
 
 - screw the foot to a 300 × 300 mm (30 × 30 cm) piece of MDF and put a weight on it so the post does not tip over;
-- stick the centerline and the X directly on the floor, with the X 680 mm (68 cm) from the center of the post;
+- stick the centerline and the X directly on the floor, with the X 940 mm (94 cm) from the center of the post;
 - measure the tag height from the **floor**.
 
 When the large board arrives, the robot will be 15–18 mm (1.5–1.8 cm) higher. Rebuild following steps 1 to 6 and **record the reference again** in the software.
@@ -226,11 +238,11 @@ When the large board arrives, the robot will be 15–18 mm (1.5–1.8 cm) higher
 ## 7. Checklist
 
 - [ ] Centerline 420 mm (42 cm) from both long edges
-- [ ] X 800 mm (80 cm) from both ends
-- [ ] P 120 mm (12 cm) from the front edge, 680 mm (68 cm) from the X
+- [ ] X 540 mm (54 cm) from the back edge and 1060 mm (106 cm) from the front edge
+- [ ] P 120 mm (12 cm) from the front edge, 940 mm (94 cm) from the X
 - [ ] Post at 90° in both directions
 - [ ] Tag printed at 100% and black square measured
 - [ ] Paper without bubbles and TOP written on the back
-- [ ] Tag facing the X, center 300 mm (30 cm) above the MDF, face 661 mm (66.1 cm) from the X
+- [ ] Tag facing the X, center 300 mm (30 cm) above the MDF, face 921 mm (92.1 cm) from the X
 - [ ] Plate at 90° to the centerline
 - [ ] Section 5 values written down

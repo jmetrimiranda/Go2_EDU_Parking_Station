@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1115">
+<title>Calibração · Go2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1115;color:#e9eaee;font-family:-apple-system,system-ui,sans-serif;
+  padding:calc(env(safe-area-inset-top) + 6px) 10px calc(env(safe-area-inset-bottom) + 16px);-webkit-text-size-adjust:100%}
+header{font-size:14px;font-weight:600;color:#9aa0ab;text-align:center;margin:0 0 6px}
+.cam{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#000;display:block}
+.card{background:#1a1d24;border-radius:14px;padding:10px 12px;margin-top:8px}
+.linha{display:flex;justify-content:space-between;align-items:baseline}
+.contagem{font-size:14px;color:#9aa0ab}.contagem b{font-size:22px;color:#fff}
+#passoinfo{font-size:14px;color:#9aa0ab}
+.barra{height:6px;background:#2c313b;border-radius:3px;overflow:hidden;margin:6px 0 8px}
+.barra>div{height:100%;width:0;background:#34a36a;transition:width .3s}
+.situ{font-size:16px;font-weight:650;line-height:1.3;padding:10px;border-radius:10px}
+.ok{background:#1f5c3c}.aviso{background:#6b5410}.erro{background:#6a2323}.info{background:#24405f}
+.msg{font-size:14px;color:#c9ccd3;margin-top:8px;white-space:pre-wrap}
+.rot{font-size:12px;letter-spacing:.08em;color:#f2c14e;font-weight:700}
+.proximo h2{font-size:18px;margin:4px 0 0;line-height:1.3}
+.num{display:inline-block;background:#d9661f;color:#fff;border-radius:8px;padding:1px 10px;margin-right:6px}
+.dist{font-size:24px;font-weight:800;color:#f2c14e;margin:0}
+.como{font-size:15px;line-height:1.35;margin:2px 0 8px}
+.proximo img{width:100%;border-radius:10px;display:block;background:#000}
+.rodada{font-size:13px;color:#9aa0ab;margin-top:8px}
+button{width:100%;font-size:16px;font-weight:600;padding:13px;border-radius:12px;border:0;margin-top:8px;
+  background:#2a2f3a;color:#fff;-webkit-appearance:none}
+button:active{opacity:.7}
+.pular{background:#30466b}
+.perigo{background:#5c2020}
+pre{white-space:pre-wrap;font-size:13px;line-height:1.45;margin:6px 0 0;font-family:ui-monospace,Menlo,monospace}
+.flash{animation:flash 1s}
+@keyframes flash{0%{box-shadow:0 0 0 4px #34a36a}100%{box-shadow:0 0 0 0 transparent}}
+</style></head><body>
+<header>Calibração da câmera do Go2</header>
+
+<img id="cam" class="cam" src="/video" alt="câmera do robô">
+
+<section class="card" id="cartao">
+  <div class="linha">
+    <span class="contagem"><b id="nvistas">0</b> de <span id="alvo">25</span> vistas</span>
+    <span id="passoinfo"></span>
+  </div>
+  <div class="barra"><div id="progresso"></div></div>
+  <div id="situ" class="situ info">carregando…</div>
+  <div id="msg" class="msg"></div>
+</section>
+
+<section class="card proximo" id="cardproximo">
+  <div class="rot">O QUE FAZER AGORA</div>
+  <h2><span class="num" id="pnum">1</span><span id="ponde"></span></h2>
+  <div class="dist" id="pdist"></div>
+  <div class="como" id="pcomo"></div>
+  <img id="pimg" alt="como o tabuleiro deve aparecer na câmera">
+  <div class="rodada" id="prodada"></div>
+  <button class="pular" onclick="acao('pular')">Não dá para fazer esta: pular</button>
+</section>
+
+<section class="card" id="cardfim" hidden>
+  <div class="rot">SEQUÊNCIA TERMINADA</div>
+  <div class="como" id="fimtexto"></div>
+</section>
+
+<section class="card" id="cardresultado" hidden>
+  <div class="rot">CALIBRAÇÃO PRONTA</div>
+  <div class="como">A imagem de cima agora está sem distorção: linhas retas (portas, rodapés) devem aparecer retas.</div>
+  <pre id="resultado"></pre>
+</section>
+
+<section>
+  <button onclick="acao('desfazer')">Apagar última vista</button>
+  <button onclick="acao('calibrar')">Calibrar agora</button>
+  <button class="perigo" onclick="if(confirm('Apagar todas as vistas e começar do zero?'))acao('zerar')">Recomeçar do zero</button>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+let imgAtual = "", vistasAntes = -1;
+function mostrar(id, sim){ $(id).hidden = !sim; }
+function render(e){
+  $("nvistas").textContent = e.vistas;
+  $("alvo").textContent = e.alvo;
+  $("progresso").style.width = Math.min(100, 100 * e.vistas / e.alvo) + "%";
+  $("situ").textContent = e.situacao;
+  $("situ").className = "situ " + e.nivel;
+  $("msg").textContent = e.mensagem || "";
+  if (vistasAntes >= 0 && e.vistas > vistasAntes){ const c = $("cartao"); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }
+  vistasAntes = e.vistas;
+  mostrar("cardresultado", e.calibrado);
+  if (e.calibrado){ $("resultado").textContent = e.resultado; mostrar("cardproximo", false); mostrar("cardfim", false); return; }
+  const p = e.passo;
+  mostrar("cardproximo", !!p); mostrar("cardfim", !p);
+  if (p){
+    $("passoinfo").textContent = "posição " + p.n + " de " + e.total_passos;
+    $("pnum").textContent = p.n;
+    $("ponde").textContent = "Tabuleiro " + p.onde_txt;
+    $("pdist").textContent = p.distancia_cm >= 100 ? (p.distancia_cm / 100).toFixed(1).replace(".", ",") + " m da câmera" : p.distancia_cm + " cm da câmera";
+    $("pcomo").textContent = p.como;
+    $("prodada").textContent = p.rodada_txt;
+    const src = "/guia/" + p.imagem;
+    if (src !== imgAtual){ $("pimg").src = src; imgAtual = src; }
+  } else {
+    $("passoinfo").textContent = "";
+    $("fimtexto").textContent = e.vistas >= 10
+      ? "Você passou por todas as posições. Aperte \"Calibrar agora\" (ou mostre o tabuleiro em outras posições para ganhar mais vistas)."
+      : "Ainda faltam vistas: mostre o tabuleiro em outras posições até ter pelo menos 10, depois aperte \"Calibrar agora\".";
+  }
+}
+async function atualizar(){
+  try{ const r = await fetch("/estado.json", {cache: "no-store"}); render(await r.json()); }
+  catch(err){ $("situ").textContent = "sem conexão com o robô"; $("situ").className = "situ erro"; }
+}
+async function acao(n){ await fetch("/acao/" + n, {method: "POST"}); atualizar(); }
+setInterval(atualizar, 400); atualizar();
+</script>
+</body></html>

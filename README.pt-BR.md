@@ -95,10 +95,10 @@ Todas as alturas são medidas a partir do topo da chapa de MDF, onde o robô pis
 
 | Item | Valor |
 |---|---|
-| Base | MDF 1600 × 840 mm, 15–18 mm de espessura |
+| Base | MDF de 15–18 mm de espessura: 1600 × 840 mm no estacionamento, 1860 × 840 mm na estação |
 | AprilTag | tag36h11, ID 0. Quadrado preto de 144 mm, papel impresso de 180 × 180 mm, placa de fundo de 200 × 200 mm |
 | Altura do centro da tag | 300 mm (ajustável: a placa desliza no poste) |
-| Face da tag → centro da vaga | 661 mm (centro do poste a 680 mm, a 120 mm da borda da frente) |
+| Face da tag → centro da vaga | 921 mm (centro do poste a 940 mm, a 120 mm da borda da frente). Com 680 mm, a tag saía da imagem com o robô deitado (teste num Go2 real) |
 | Pose de preparação | 1100 mm atrás do centro da vaga, de frente para a tag |
 | Botão da bateria (suposto) | Lado esquerdo do robô, 125 mm de altura com o robô deitado, 70 mm atrás do centro do corpo. **Confirme no seu robô antes de imprimir** |
 | Acionamento do êmbolo | Pinhão de módulo 1,5 com 32 dentes → 150,8 mm por volta do servo. Curso de 121 mm (≈ 289°) |

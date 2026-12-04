@@ -43,15 +43,17 @@ Todas as medidas estão em **mm** e, entre parênteses, em **cm**.
 |---|---|
 | Chapa de MDF | 1600 × 840 mm (160 × 84 cm), espessura 15–18 mm (1,5–1,8 cm) |
 | Linha de centro | No sentido do comprimento, a 420 mm (42 cm) de cada borda comprida |
-| X (centro da vaga) | Na linha de centro, a 800 mm (80 cm) de cada ponta: o meio da chapa |
-| Centro do poste (P) | Na linha de centro, a 120 mm (12 cm) da borda da FRENTE, que dá 680 mm (68 cm) à frente do X |
+| X (centro da vaga) | Na linha de centro, a 540 mm (54 cm) da borda de TRÁS e 1060 mm (106 cm) da borda da FRENTE |
+| Centro do poste (P) | Na linha de centro, a 120 mm (12 cm) da borda da FRENTE, que dá 940 mm (94 cm) à frente do X |
 | Poste | 420 mm (42 cm) de altura, seção 20 × 20 mm (2 × 2 cm) |
 | Placa da tag | 200 × 200 mm (20 × 20 cm) |
 | Papel da tag | 180 × 180 mm (18 × 18 cm) |
 | Quadrado preto da tag | 144 mm (14,4 cm) |
 | Centro da tag | 300 mm (30 cm) acima do topo do MDF |
-| Face da tag até o X | 661 mm (66,1 cm) |
-| Ponto de preparação (no chão) | 1100 mm (110 cm) atrás do X, ou seja, 300 mm (30 cm) atrás da borda de trás do MDF |
+| Face da tag até o X | 921 mm (92,1 cm) |
+| Ponto de preparação (no chão) | 1100 mm (110 cm) atrás do X, ou seja, 560 mm (56 cm) atrás da borda de trás do MDF |
+
+> **Por que o X não fica no meio da chapa (novembro de 2026):** num teste com um Go2 EDU real, com o poste a 680 mm (68 cm) do X, a câmera não via a tag inteira com o robô deitado. Com o poste a 850 mm (85 cm) ou mais, a tag ficou inteira com o robô em pé e deitado; o projeto usa 940 mm (94 cm) para ter folga. O poste continua a 120 mm (12 cm) da borda da frente; o X foi para trás.
 
 **Frente** é o lado do poste. **Trás** é o lado por onde o robô entra. O robô entra andando de frente, olhando para a tag.
 

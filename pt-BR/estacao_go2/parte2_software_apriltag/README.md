@@ -31,7 +31,7 @@ Defina o frame **`dock`**:
 | Elemento | Posição no frame `dock` |
 |---|---|
 | Centro do robô estacionado (projeção de `base_link` no chão) | (0, 0, 0), yaw = 0 |
-| Centro da tag | (0,661; 0; 0,300) m, face virada para −x (para o robô) |
+| Centro da tag | (0,921; 0; 0,300) m, face virada para −x (para o robô) |
 | Tag: lado do quadrado preto | 0,144 m |
 | Pose de preparação (*staging*) | (−1,10; 0; 0), yaw = 0. O robô fica 1,1 m atrás, de frente para a tag |
 | Boca do funil | x = −0,74 m; largura útil 0,65 m |
