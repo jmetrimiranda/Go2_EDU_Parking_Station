@@ -12,6 +12,13 @@ Projetos abertos de uma estação caseira para o robô quadrúpede **Unitree Go2
 
 ## O protótipo real (dezembro de 2026)
 
+**Estacionando sozinho:** um Go2 real entra na base da estação e se alinha pela AprilTag (velocidade 2×).
+
+<p align="center">
+<a href="software/estacao_go2/imagens/fotos/Video_Parking.mp4"><img src="software/estacao_go2/imagens/fotos/parking_demo.gif" width="40%" alt="Go2 entrando na base da estação e se alinhando pela AprilTag (velocidade 2x)"></a>
+</p>
+<p align="center"><a href="software/estacao_go2/imagens/fotos/Video_Parking.mp4">▶ Vídeo completo (MP4, 31 s)</a></p>
+
 Fotos do protótipo de bancada do mecanismo de liga/desliga ao lado de um Go2 real. O robô está deitado na base de MDF da estação, à frente do poste da AprilTag; servo, pinhão e cremalheira apontam para o botão da bateria; o ESP32 e a placa Waveshare ficam na caixa impressa.
 
 <p align="center">
@@ -25,6 +32,14 @@ Fotos do protótipo de bancada do mecanismo de liga/desliga ao lado de um Go2 re
 </p>
 
 Em cima: o robô na base da estação, visto de cima. Embaixo: a cremalheira ao lado do botão da bateria e a eletrônica. Mais fotos e a montagem de bancada completa: [`software/estacao_go2`](software/estacao_go2/README.md).
+
+### Bancada da eletrônica
+
+A bancada real, conferida ligação por ligação, e como ligar o capacitor:
+
+![Bancada montada e conferida](software/estacao_go2/imagens/fotos/bancada_conferida.jpg)
+
+![Como ligar o capacitor de 2200 µF](software/estacao_go2/imagens/fotos/capacitor_como_ligar.jpg)
 
 ## O que tem neste repositório
 

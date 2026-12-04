@@ -12,6 +12,13 @@ Open designs for a home-made station for the **Unitree Go2** quadruped robot. Th
 
 ## The real prototype (December 2026)
 
+**Parking on its own:** a real Go2 walks onto the station base and lines up with the AprilTag (2× speed).
+
+<p align="center">
+<a href="software/estacao_go2/imagens/fotos/Video_Parking.mp4"><img src="software/estacao_go2/imagens/fotos/parking_demo.gif" width="40%" alt="Go2 walking onto the station base and lining up with the AprilTag (2x speed)"></a>
+</p>
+<p align="center"><a href="software/estacao_go2/imagens/fotos/Video_Parking.mp4">▶ Full video (MP4, 31 s)</a></p>
+
 Photos of the bench prototype of the power mechanism next to a real Go2. The robot lies on the MDF base of the station, in front of the AprilTag post; the servo, pinion and rack point at the battery button; the ESP32 and the Waveshare servo board sit in the printed box.
 
 <p align="center">
@@ -25,6 +32,14 @@ Photos of the bench prototype of the power mechanism next to a real Go2. The rob
 </p>
 
 Top: the robot on the station base, seen from above. Bottom: the rack next to the battery button, and the electronics. More photos and the full bench setup: [`software/estacao_go2`](software/estacao_go2/README.md) (in Portuguese).
+
+### Electronics bench
+
+The real bench, checked connection by connection, and how to fit the capacitor:
+
+![Bench assembled and checked](en/go2_power_station/images/photos/bench_checked.jpg)
+
+![How to connect the 2200 µF capacitor](en/go2_power_station/images/photos/capacitor_wiring.jpg)
 
 ## What is in this repository
 
