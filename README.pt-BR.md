@@ -10,6 +10,22 @@ Projetos abertos de uma estação caseira para o robô quadrúpede **Unitree Go2
 
 ---
 
+## O protótipo real (dezembro de 2026)
+
+Fotos do protótipo de bancada do mecanismo de liga/desliga ao lado de um Go2 real. O robô está deitado na base de MDF da estação, à frente do poste da AprilTag; servo, pinhão e cremalheira apontam para o botão da bateria; o ESP32 e a placa Waveshare ficam na caixa impressa.
+
+<p align="center">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_01.jpeg" width="32%" alt="Go2 deitado na base da estação, mecanismo do lado esquerdo">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_02.jpeg" width="32%" alt="Vista de cima da estação com o robô deitado">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_03.jpeg" width="32%" alt="Go2 na base da estação, poste da AprilTag à frente">
+</p>
+<p align="center">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_05.jpeg" width="32%" alt="Cremalheira e pinhão apontando para o botão da bateria do Go2">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_07.jpeg" width="32%" alt="ESP32 e placa Waveshare na caixa impressa">
+</p>
+
+Em cima: o robô na base da estação, visto de cima. Embaixo: a cremalheira ao lado do botão da bateria e a eletrônica. Mais fotos e a montagem de bancada completa: [`software/estacao_go2`](software/estacao_go2/README.md).
+
 ## O que tem neste repositório
 
 O projeto está em dois idiomas, em duas cópias completas:

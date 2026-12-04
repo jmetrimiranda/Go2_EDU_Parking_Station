@@ -10,6 +10,22 @@ Open designs for a home-made station for the **Unitree Go2** quadruped robot. Th
 
 ---
 
+## The real prototype (December 2026)
+
+Photos of the bench prototype of the power mechanism next to a real Go2. The robot lies on the MDF base of the station, in front of the AprilTag post; the servo, pinion and rack point at the battery button; the ESP32 and the Waveshare servo board sit in the printed box.
+
+<p align="center">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_01.jpeg" width="32%" alt="Go2 lying on the station base, mechanism on its left side">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_02.jpeg" width="32%" alt="Top view of the station with the robot lying down">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_03.jpeg" width="32%" alt="Go2 on the station base, AprilTag post in front">
+</p>
+<p align="center">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_05.jpeg" width="32%" alt="Rack and pinion pointing at the Go2 battery button">
+<img src="software/estacao_go2/imagens/fotos/originais/teste_robo_07.jpeg" width="32%" alt="ESP32 and Waveshare board in the printed box">
+</p>
+
+Top: the robot on the station base, seen from above. Bottom: the rack next to the battery button, and the electronics. More photos and the full bench setup: [`software/estacao_go2`](software/estacao_go2/README.md) (in Portuguese).
+
 ## What is in this repository
 
 The project is available in two languages, as two complete copies:
